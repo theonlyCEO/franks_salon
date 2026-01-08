@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank's Salon | Premium Men's Grooming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #0d1b2a; /* Deep Navy */
+            --secondary: #f8f9fa; /* Light Gray */
+            --accent: #ff6b35; /* Vibrant Orange */
+            --accent-light: #ff8c61;
+            --text-dark: #1a1a1a;
+            --text-light: #6c757d;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--secondary);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 3px;
+        }
+        
+        .section-title.center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.6s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn:hover:after {
+            left: 100%;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn i {
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+        
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 22px 0;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 40px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(transparent, var(--secondary));
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-family: 'Archivo', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Services Section - Style Visualizer */
+        .services {
+            background-color: var(--secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            margin-bottom: 25px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto 15px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.05);
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-price {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+        
+        .service-desc {
+            margin-bottom: 20px;
+            min-height: 72px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-features i {
+            color: var(--accent);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        /* Style Visualizer */
+        .style-visualizer {
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .style-visualizer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            opacity: 0.1;
+        }
+        
+        .visualizer-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .visualizer-title h2 {
+            color: white;
+        }
+        
+        .visualizer-title h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .visualizer-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+        }
+        
+        .style-selector {
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .style-option {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .style-option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .style-option.active {
+            background-color: rgba(255, 107, 53, 0.2);
+            border-color: var(--accent);
+            transform: translateX(10px);
+        }
+        
+        .style-option h4 {
+            color: white;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .style-option p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .style-preview {
+            flex: 1;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .preview-image {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .style-name {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .style-description {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--secondary);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            height: 280px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Team Section */
+        .team {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .team .section-title h2 {
+            color: white;
+        }
+        
+        .team .section-title h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .team-card {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            padding-bottom: 30px;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-15px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .team-img {
+            height: 300px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .team-card:hover .team-img img {
+            transform: scale(1.05);
+        }
+        
+        .team-info h3 {
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .team-role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .team-social a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--secondary);
+        }
+        
+        .testimonials-slider {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+        }
+        
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            position: relative;
+        }
+        
+        .testimonial-text:before, .testimonial-text:after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            font-family: serif;
+        }
+        
+        .testimonial-text:before {
+            top: -20px;
+            left: -20px;
+        }
+        
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+            border: 3px solid var(--accent);
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 15px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background-color: var(--accent);
+            transform: scale(1.3);
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-detail:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .hours-list {
+            list-style: none;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .map-container {
+            background-color: #e9ecef;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            color: #adb5bd;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0 40px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-logo i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-links h4, .footer-social h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 12px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(10px);
+        }
+        
+        .footer-links a:hover i {
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-8px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .visualizer-container {
+                flex-direction: column;
+            }
+            
+            .style-selector, .style-preview {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 40px 40px;
+                transition: var(--transition);
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 25px 0;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                font-size: 1.1rem;
+                display: block;
+                padding: 12px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .style-visualizer {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .hero {
+                min-height: 700px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-slide {
+                padding: 40px 30px;
+            }
+            
+            .testimonial-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 14px 28px;
+                font-size: 0.9rem;
+            }
+            
+            .style-visualizer {
+                padding: 30px 20px;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-cut"></i>
+                FRANK'S<span>SALON</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#services">SERVICES</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+                <li><a href="#team">BARBERS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+                <li><a href="#" class="btn">BOOK NOW</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>CRAFTED FOR THE MODERN GENTLEMAN</h1>
+                <p>Experience premium grooming in an atmosphere designed for men. From classic cuts to contemporary styles, our master barbers deliver precision with every visit.</p>
+                <a href="#" class="btn">BOOK YOUR APPOINTMENT <i class="fas fa-arrow-right"></i></a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2,500+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Client Retention</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section with Style Visualizer -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title center">
+                <h2>OUR SIGNATURE SERVICES</h2>
+                <p>Premium grooming services tailored for today's man. Transparent pricing, exceptional results.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTufeULBC4TB8kc4JcRs6NvMl98TGgw6rxhQQ&s" alt="Precision Fade Haircut">
+                        <div class="service-badge">MOST POPULAR</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>PRECISION FADE <span class="service-price">R75</span></h3>
+                        <p class="service-desc">Our signature fade with crisp lines and seamless blending. Includes shampoo, cut, and styling.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Detailed consultation</li>
+                            <li><i class="fas fa-check-circle"></i> Hot towel treatment</li>
+                            <li><i class="fas fa-check-circle"></i> Professional styling</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">BOOK THIS STYLE</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlYucO6hXkO-J1_coQr_kY5oxeI0_j3OjPWw&s" alt="Classic Scissor Cut">
+                        <div class="service-badge">CLASSIC</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>CLASSIC SCISSOR CUT <span class="service-price">R75</span></h3>
+                        <p class="service-desc">Traditional scissor-over-comb technique for a timeless look with modern texture.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Detailed consultation</li>
+                            <li><i class="fas fa-check-circle"></i> Precision scissor work</li>
+                            <li><i class="fas fa-check-circle"></i> Texture and styling</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">BOOK THIS STYLE</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbroRCfsLY6rlvRbsc4PgvHqZAe9BFs-8WUQ&s" alt="Beard Grooming">
+                        <div class="service-badge">GROOMING</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>BEARD MAKEOVER <span class="service-price">R40</span></h3>
+                        <p class="service-desc">Expert shaping, trimming, and conditioning to transform your beard.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Precision shaping</li>
+                            <li><i class="fas fa-check-circle"></i> Hot towel treatment</li>
+                            <li><i class="fas fa-check-circle"></i> Beard oil application</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">BOOK THIS STYLE</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Style Visualizer -->
+            <div class="style-visualizer">
+                <div class="visualizer-title">
+                    <h2>STYLE VISUALIZER</h2>
+                    <p>See how different cuts look before you book</p>
+                </div>
+                
+                <div class="visualizer-container">
+                    <div class="style-selector">
+                        <div class="style-option active" data-style="fade">
+                            <h4>SKIN FADE <span>R75</span></h4>
+                            <p>Sharp, clean fade that transitions to skin. Modern and versatile.</p>
+                        </div>
+                        
+                        <div class="style-option" data-style="classic">
+                            <h4>CLASSIC TAPER <span>R75</span></h4>
+                            <p>Timeless tapered cut that works for any occasion or hair type.</p>
+                        </div>
+                        
+                        <div class="style-option" data-style="textured">
+                            <h4>TEXTURED CROP <span>R75</span></h4>
+                            <p>Modern cut with texture and movement. Low maintenance styling.</p>
+                        </div>
+                        
+                        <div class="style-option" data-style="pompadour">
+                            <h4>POMPADOUR <span>R75</span></h4>
+                            <p>Classic volume with modern execution. Bold and stylish statement.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="style-preview">
+                        <div class="preview-image">
+                            <img id="styleImage" src="https://cdn.shopify.com/s/files/1/0029/0868/4397/files/skin-fade-black-men-haircut.png?v=1757673693" alt="Skin Fade Style">
+                        </div>
+                        <h3 class="style-name" id="styleName">SKIN FADE</h3>
+                        <p class="style-description" id="styleDesc">A sharp, clean fade that transitions seamlessly to skin. Perfect for a modern, clean look that's versatile enough for both professional and casual settings. Maintenance required every 2-3 weeks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title center">
+                <h2>OUR WORK</h2>
+                <p>Real transformations from real clients. See the Frank's Salon difference.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560851248-9adc9ba1d0ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Before & After Transformation">
+                    <div class="gallery-overlay">
+                        <h4>Before & After</h4>
+                        <p>Complete transformation</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Beard Detailing">
+                    <div class="gallery-overlay">
+                        <h4>Beard Detailing</h4>
+                        <p>Precision shaping work</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Hot Towel Shave">
+                    <div class="gallery-overlay">
+                        <h4>Hot Towel Shave</h4>
+                        <p>The traditional experience</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Kids Haircut">
+                    <div class="gallery-overlay">
+                        <h4>Young Gentleman's Cut</h4>
+                        <p>Special care for young clients</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Modern Fade">
+                    <div class="gallery-overlay">
+                        <h4>Modern Fade</h4>
+                        <p>Crisp lines and blending</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Barbershop Interior">
+                    <div class="gallery-overlay">
+                        <h4>Our Space</h4>
+                        <p>Premium barbershop atmosphere</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title center">
+                <h2>MASTER BARBERS</h2>
+                <p>Meet the skilled artisans behind the chair. Each with unique specialties and years of experience.</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Frank - Owner">
+                    </div>
+                    <div class="team-info">
+                        <h3>FRANK GIBSON</h3>
+                        <span class="team-role">FOUNDER & HEAD BARBER</span>
+                        <p>With 18 years in the craft, Frank's attention to detail and passion for classic barbering sets the standard at our salon.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Marcus - Fade Specialist">
+                    </div>
+                    <div class="team-info">
+                        <h3>MARCUS CHEN</h3>
+                        <span class="team-role">FADE SPECIALIST</span>
+                        <p>Marcus brings a modern edge to traditional techniques, specializing in intricate fades and contemporary styles.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Charlie - Straight Razor Expert">
+                    </div>
+                    <div class="team-info">
+                        <h3>CHARLIE RIVERA</h3>
+                        <span class="team-role">STRAIGHT RAZOR EXPERT</span>
+                        <p>Charlie's steady hand and expertise with the straight razor make him our go-to for traditional shaves and beard work.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title center">
+                <h2>CLIENT TESTIMONIALS</h2>
+                <p>Don't just take our word for it. Hear what our clients have to say.</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-slide active" id="slide1">
+                    <div class="testimonial-text">
+                        I've been going to Frank's for three years now. The consistency is incredible - every cut is perfect. Marcus does an amazing fade that lasts weeks. This is the only place I trust with my hair.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="James Rodriguez">
+                        </div>
+                        <div>
+                            <h4>JAMES RODRIGUEZ</h4>
+                            <p>Regular Client • 3 Years</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide" id="slide2">
+                    <div class="testimonial-text">
+                        Took my 8-year-old son for his first "real" haircut. Charlie was so patient and made the experience fun. My son left feeling like a million bucks. We'll definitely be back!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Michael Thompson">
+                        </div>
+                        <div>
+                            <h4>MICHAEL THOMPSON</h4>
+                            <p>Father of Client</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide" id="slide3">
+                    <div class="testimonial-text">
+                        As someone with thick, curly hair, I've struggled to find a barber who knows how to work with it. Frank listened to what I wanted and delivered the best haircut I've ever had. Game changer!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005-128?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="David Lewis">
+                        </div>
+                        <div>
+                            <h4>DAVID LEWIS</h4>
+                            <p>New Client</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <div class="slider-dot active" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                    <div class="slider-dot" data-slide="3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title center">
+                <h2>VISIT OUR SALON</h2>
+                <p>Find us in the heart of the city. Book your appointment today.</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>GET IN TOUCH</h3>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>OUR LOCATION</h4>
+                            <p>123 Main Street, Suite 101<br>Your City, ST 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>CALL US</h4>
+                            <p><a href="tel:5551234567">(555) 123-4567</a><br>Mon-Sat: 9am-7pm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>EMAIL US</h4>
+                            <p><a href="mailto:hello@frankssalon.com">hello@frankssalon.com</a><br>We respond within 24 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>HOURS OF OPERATION</h4>
+                            <ul class="hours-list">
+                                <li><span>Monday - Friday</span> <span>9am - 7pm</span></li>
+                                <li><span>Saturday</span> <span>8am - 5pm</span></li>
+                                <li><span>Sunday</span> <span>10am - 4pm</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn" style="margin-top: 20px;">BOOK ONLINE NOW <i class="fas fa-calendar-check"></i></a>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div>
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>LOCATION MAP</h3>
+                            <p>Google Maps integration would show here<br><small>(Interactive map in production version)</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-cut"></i>
+                        FRANK'S<span>SALON</span>
+                    </div>
+                    <p>A premium grooming destination for the modern gentleman. Where craftsmanship, community, and style come together.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services & Pricing</a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Style Gallery</a></li>
+                        <li><a href="#team"><i class="fas fa-chevron-right"></i> Our Barbers</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact & Location</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>FOLLOW OUR WORK</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.7);">Follow us for style tips, promotions, and behind-the-scenes.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Frank's Salon. Premium Men's Grooming. | Demo Website</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Style Visualizer
+        const styleOptions = document.querySelectorAll('.style-option');
+        const styleImage = document.getElementById('styleImage');
+        const styleName = document.getElementById('styleName');
+        const styleDesc = document.getElementById('styleDesc');
+        
+        // Style data for visualizer
+        const styleData = {
+            fade: {
+                name: "SKIN FADE",
+                desc: "A sharp, clean fade that transitions seamlessly to skin. Perfect for a modern, clean look that's versatile enough for both professional and casual settings. Maintenance required every 2-3 weeks.",
+                image: "https://images.unsplash.com/photo-1596703923338-48f1c07e4f2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            },
+            classic: {
+                name: "CLASSIC TAPER",
+                desc: "Timeless tapered cut that works for any occasion or hair type. Clean, professional, and easy to maintain. The perfect choice for a reliable, sharp look that never goes out of style.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVd0S6R78zUq8-0tNo9NKjcWmZdrC-1Anh_g&s"
+            },
+            textured: {
+                name: "TEXTURED CROP",
+                desc: "Modern cut with texture and movement. Low maintenance styling with plenty of character. Perfect for adding volume and definition to fine or straight hair. Works well with product or natural.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTrbOEM0PczR9Q09TiUvc0fv1guSelUm52mg&s"
+            },
+            pompadour: {
+                name: "MODERN POMPADOUR",
+                desc: "Classic volume with modern execution. Bold and stylish statement that commands attention. Requires some styling but delivers maximum impact. Perfect for special occasions or making a statement.",
+                image: "https://images.unsplash.com/photo-1560851248-9adc9ba1d0ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            }
+        };
+        
+        styleOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                styleOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                option.classList.add('active');
+                
+                // Get style type
+                const styleType = option.getAttribute('data-style');
+                
+                // Update preview
+                styleImage.src = styleData[styleType].image;
+                styleName.textContent = styleData[styleType].name;
+                styleDesc.textContent = styleData[styleType].desc;
+                
+                // Add fade effect
+                styleImage.style.opacity = '0.7';
+                setTimeout(() => {
+                    styleImage.style.opacity = '1';
+                }, 300);
+            });
+        });
+        
+        // Testimonial Slider
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active from all dots
+            sliderDots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show selected slide and activate dot
+            slides[index].classList.add('active');
+            sliderDots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        // Dot click events
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= slides.length) {
+                nextSlide = 0;
+            }
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
